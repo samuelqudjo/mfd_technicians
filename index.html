@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Inspection Checklist</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#2c3e50;--muted:#6b7280;--accent:#2563eb;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--na:#9ca3af;--radius:14px;}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:24px;text-align:center}
+h1{margin:0;font-size:28px;font-weight:800}
+main{max-width:980px;margin:0 auto 80px;padding:0 16px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:0 4px 22px rgba(0,0,0,.06);padding:20px;margin:16px 0}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.row .field{display:flex;flex-direction:column;gap:6px}
+label{font-weight:600;font-size:14px;color:var(--muted)}
+input,select,textarea{border:1px solid #e5e7eb;border-radius:10px;padding:10px 12px;font-size:14px;width:100%}
+textarea{min-height:72px;resize:vertical}
+.accordion{border-radius:var(--radius);overflow:hidden}
+.section{border:1px solid #eef2f7;border-radius:12px;margin:12px 0}
+.section summary{list-style:none;cursor:pointer;padding:16px;font-weight:700;display:flex;align-items:center;justify-content:space-between}
+.section summary::-webkit-details-marker{display:none}
+.section summary .name{font-size:16px}
+.section summary .count{font-size:12px;color:var(--muted)}
+.item{padding:12px 16px 16px;border-top:1px dashed #eef2f7;display:grid;grid-template-columns:1.2fr .5fr 1fr;gap:12px;align-items:start}
+.item .q{font-weight:600}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot.good{background:#22c55e}.dot.fair{background:#f59e0b}.dot.poor{background:#ef4444}.dot.na{background:#9ca3af}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.progress{height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;flex:1}
+.bar{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),#22d3ee);transition:width .3s ease}
+button{border:none;border-radius:12px;padding:12px 18px;font-weight:700;background:#a1a1aa;color:white;cursor:not-allowed;transition:background .2s ease,transform .02s ease}
+button.active{background:var(--ok);cursor:pointer}
+button:active{transform:translateY(1px)}
+@media(max-width:900px){.row{grid-template-columns:1fr 1fr}.item{grid-template-columns:1fr}}
+@page{size:A4;margin:16mm}
+@media print{header,.footer{display:none!important}.section{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><h1>Building Inspection Checklist</h1></header>
+<main>
+<section class="card">
+<h2>General Information</h2>
+<div class="row">
+  <div class="field"><label>BUILDING</label><input type="text" name="BUILDING" required></div>
+  <div class="field"><label>BUILDING #</label><input type="number" name="BUILDING_#" step="1" min="0"></div>
+  <div class="field"><label>INSPECTOR</label><input type="text" name="INSPECTOR" required></div>
+  <div class="field"><label>DATE OF REVIEW</label><input type="date" id="dateField" name="DATE_OF_REVIEW" required></div>
+</div>
+<div class="legend">
+  <span><i class="dot good"></i>Good</span>
+  <span><i class="dot fair"></i>Fair</span>
+  <span><i class="dot poor"></i>Poor</span>
+  <span><i class="dot na"></i>N/A</span>
+</div>
+</section>
+
+<!-- Accordion with questions continues as in your file -->
+
+</section>
+<section class="accordion">
+<details class="section" open><summary><span class="name">CHAPEL</span><span class="count">12 items</span></summary>
+<div class="item">
+<div class="q">Is microphone and Sound system working?</div>
+<div><label>Rating</label><select class="rating" name="CHAPEL_item_0_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CHAPEL_item_0_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Podium Operation working well?</div>
+<div><label>Rating</label><select class="rating" name="CHAPEL_item_1_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CHAPEL_item_1_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Burned out bulbs in chapel?</div>
+<div><label>Rating</label><select class="rating" name="CHAPEL_item_2_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CHAPEL_item_2_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Are chairs stacked?</div>
+<div><label>Rating</label><select class="rating" name="CHAPEL_item_3_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CHAPEL_item_3_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Are Songbooks racked</div>
+<div><label>Rating</label><select class="rating" name="CHAPEL_item_4_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CHAPEL_item_4_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Check piano and organ legs for loose wood or legs</div>
+<div><label>Rating</label><select class="rating" name="CHAPEL_item_5_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CHAPEL_item_5_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Check all door hardware, hinges, screws, knobs, etc.</div>
+<div><label>Rating</label><select class="rating" name="CHAPEL_item_6_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CHAPEL_item_6_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Building Internet functional?</div>
+<div><label>Rating</label><select class="rating" name="CHAPEL_item_7_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CHAPEL_item_7_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Building internet filtering working?</div>
+<div><label>Rating</label><select class="rating" name="CHAPEL_item_8_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CHAPEL_item_8_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Is Internet for clerk&#x27;s computer working?</div>
+<div><label>Rating</label><select class="rating" name="CHAPEL_item_9_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CHAPEL_item_9_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Building WIFI working?</div>
+<div><label>Rating</label><select class="rating" name="CHAPEL_item_10_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CHAPEL_item_10_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Satellite service tested and working ok?</div>
+<div><label>Rating</label><select class="rating" name="CHAPEL_item_11_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CHAPEL_item_11_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+</details>
+<details class="section" open><summary><span class="name">STAKE PRESIDENT, BISHOPS, CLERKS OFFICES</span><span class="count">8 items</span></summary>
+<div class="item">
+<div class="q">Clerk&#x27;s computer functioning?</div>
+<div><label>Rating</label><select class="rating" name="STAKE PRESIDENT, BISHOPS, CLERKS OFFICES_item_0_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="STAKE PRESIDENT, BISHOPS, CLERKS OFFICES_item_0_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Burned out bulbs in chapel?</div>
+<div><label>Rating</label><select class="rating" name="STAKE PRESIDENT, BISHOPS, CLERKS OFFICES_item_1_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="STAKE PRESIDENT, BISHOPS, CLERKS OFFICES_item_1_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Loose chalk or whiteboards</div>
+<div><label>Rating</label><select class="rating" name="STAKE PRESIDENT, BISHOPS, CLERKS OFFICES_item_2_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="STAKE PRESIDENT, BISHOPS, CLERKS OFFICES_item_2_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Damaged tables or chairs</div>
+<div><label>Rating</label><select class="rating" name="STAKE PRESIDENT, BISHOPS, CLERKS OFFICES_item_3_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="STAKE PRESIDENT, BISHOPS, CLERKS OFFICES_item_3_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Check all door hardware, hinges, screws, knobs, etc.</div>
+<div><label>Rating</label><select class="rating" name="STAKE PRESIDENT, BISHOPS, CLERKS OFFICES_item_4_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="STAKE PRESIDENT, BISHOPS, CLERKS OFFICES_item_4_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Sliding doors work properly</div>
+<div><label>Rating</label><select class="rating" name="STAKE PRESIDENT, BISHOPS, CLERKS OFFICES_item_5_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="STAKE PRESIDENT, BISHOPS, CLERKS OFFICES_item_5_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Check all clocks for correct time</div>
+<div><label>Rating</label><select class="rating" name="STAKE PRESIDENT, BISHOPS, CLERKS OFFICES_item_6_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="STAKE PRESIDENT, BISHOPS, CLERKS OFFICES_item_6_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">A/C operating properly?</div>
+<div><label>Rating</label><select class="rating" name="STAKE PRESIDENT, BISHOPS, CLERKS OFFICES_item_7_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="STAKE PRESIDENT, BISHOPS, CLERKS OFFICES_item_7_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+</details>
+<details class="section" open><summary><span class="name">RESTROOMS AND KITCHENS</span><span class="count">11 items</span></summary>
+<div class="item">
+<div class="q">Running water available - Tank refiling level is 1/3</div>
+<div><label>Rating</label><select class="rating" name="RESTROOMS AND KITCHENS_item_0_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="RESTROOMS AND KITCHENS_item_0_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Burned out bulbs in chapel?</div>
+<div><label>Rating</label><select class="rating" name="RESTROOMS AND KITCHENS_item_1_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="RESTROOMS AND KITCHENS_item_1_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Check sinks for drips, leaks fixture damage</div>
+<div><label>Rating</label><select class="rating" name="RESTROOMS AND KITCHENS_item_2_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="RESTROOMS AND KITCHENS_item_2_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Partition damaged or loose fittings?</div>
+<div><label>Rating</label><select class="rating" name="RESTROOMS AND KITCHENS_item_3_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="RESTROOMS AND KITCHENS_item_3_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Check toilets and urinals for leaks or flushing problems</div>
+<div><label>Rating</label><select class="rating" name="RESTROOMS AND KITCHENS_item_4_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="RESTROOMS AND KITCHENS_item_4_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Check all door hardware, hinges, screws, knobs, etc.</div>
+<div><label>Rating</label><select class="rating" name="RESTROOMS AND KITCHENS_item_5_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="RESTROOMS AND KITCHENS_item_5_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Soap and paper dispensers loose or not working</div>
+<div><label>Rating</label><select class="rating" name="RESTROOMS AND KITCHENS_item_6_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="RESTROOMS AND KITCHENS_item_6_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Check if WC is functional? (flushing, ball valve intact, flexible tube not broken)</div>
+<div><label>Rating</label><select class="rating" name="RESTROOMS AND KITCHENS_item_7_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="RESTROOMS AND KITCHENS_item_7_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Refrigerator and stove working or broken parts</div>
+<div><label>Rating</label><select class="rating" name="RESTROOMS AND KITCHENS_item_8_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="RESTROOMS AND KITCHENS_item_8_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Broken cabinets in kitchens</div>
+<div><label>Rating</label><select class="rating" name="RESTROOMS AND KITCHENS_item_9_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="RESTROOMS AND KITCHENS_item_9_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Check exhaust fans</div>
+<div><label>Rating</label><select class="rating" name="RESTROOMS AND KITCHENS_item_10_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="RESTROOMS AND KITCHENS_item_10_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+</details>
+<details class="section" open><summary><span class="name">CUSTODIAL CLOSETS</span><span class="count">7 items</span></summary>
+<div class="item">
+<div class="q">Burned out bulbs in chapel?</div>
+<div><label>Rating</label><select class="rating" name="CUSTODIAL CLOSETS_item_0_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CUSTODIAL CLOSETS_item_0_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Custodial closet organized</div>
+<div><label>Rating</label><select class="rating" name="CUSTODIAL CLOSETS_item_1_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CUSTODIAL CLOSETS_item_1_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Leaking valves or clogged drains, check solution centers</div>
+<div><label>Rating</label><select class="rating" name="CUSTODIAL CLOSETS_item_2_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CUSTODIAL CLOSETS_item_2_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Check all door hardware, hinges, screws, knobs, etc.</div>
+<div><label>Rating</label><select class="rating" name="CUSTODIAL CLOSETS_item_3_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CUSTODIAL CLOSETS_item_3_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Identify Church unapproved chemicals</div>
+<div><label>Rating</label><select class="rating" name="CUSTODIAL CLOSETS_item_4_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CUSTODIAL CLOSETS_item_4_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Check cleaning equipment operations, cords</div>
+<div><label>Rating</label><select class="rating" name="CUSTODIAL CLOSETS_item_5_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CUSTODIAL CLOSETS_item_5_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Check ladders are properly stalled</div>
+<div><label>Rating</label><select class="rating" name="CUSTODIAL CLOSETS_item_6_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CUSTODIAL CLOSETS_item_6_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+</details>
+<details class="section" open><summary><span class="name">BAPTISMAL FONTS</span><span class="count">6 items</span></summary>
+<div class="item">
+<div class="q">Burned out bulbs in chapel?</div>
+<div><label>Rating</label><select class="rating" name="BAPTISMAL FONTS_item_0_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="BAPTISMAL FONTS_item_0_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Loose handrails, mirrors, or safety glass</div>
+<div><label>Rating</label><select class="rating" name="BAPTISMAL FONTS_item_1_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="BAPTISMAL FONTS_item_1_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Leaking valves or clogged drains</div>
+<div><label>Rating</label><select class="rating" name="BAPTISMAL FONTS_item_2_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="BAPTISMAL FONTS_item_2_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Check all door hardware, hinges, screws, knobs, etc.</div>
+<div><label>Rating</label><select class="rating" name="BAPTISMAL FONTS_item_3_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="BAPTISMAL FONTS_item_3_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Baptismal font functional and empty?</div>
+<div><label>Rating</label><select class="rating" name="BAPTISMAL FONTS_item_4_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="BAPTISMAL FONTS_item_4_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Doors work properly</div>
+<div><label>Rating</label><select class="rating" name="BAPTISMAL FONTS_item_5_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="BAPTISMAL FONTS_item_5_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+</details>
+<details class="section" open><summary><span class="name">INTERIOR BUILDING</span><span class="count">2 items</span></summary>
+<div class="item">
+<div class="q">Check all clocks for correct time</div>
+<div><label>Rating</label><select class="rating" name="INTERIOR BUILDING_item_0_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="INTERIOR BUILDING_item_0_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">All pictures and bulletin boards tight and straight</div>
+<div><label>Rating</label><select class="rating" name="INTERIOR BUILDING_item_1_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="INTERIOR BUILDING_item_1_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+</details>
+<details class="section" open><summary><span class="name">CULTURAL HALL</span><span class="count">4 items</span></summary>
+<div class="item">
+<div class="q">Burned out bulbs in chapel?</div>
+<div><label>Rating</label><select class="rating" name="CULTURAL HALL_item_0_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CULTURAL HALL_item_0_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Are all damaged ceiling tiles replaced?</div>
+<div><label>Rating</label><select class="rating" name="CULTURAL HALL_item_1_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CULTURAL HALL_item_1_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Check sound system</div>
+<div><label>Rating</label><select class="rating" name="CULTURAL HALL_item_2_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CULTURAL HALL_item_2_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Check all door hardware, hinges, screws, knobs, etc.</div>
+<div><label>Rating</label><select class="rating" name="CULTURAL HALL_item_3_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CULTURAL HALL_item_3_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+</details>
+<details class="section" open><summary><span class="name">CLASSROOMS</span><span class="count">5 items</span></summary>
+<div class="item">
+<div class="q">Burned out bulbs in chapel?</div>
+<div><label>Rating</label><select class="rating" name="CLASSROOMS_item_0_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CLASSROOMS_item_0_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Are chalk or whiteboards in good condition?</div>
+<div><label>Rating</label><select class="rating" name="CLASSROOMS_item_1_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CLASSROOMS_item_1_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Damaged tables or chairs?</div>
+<div><label>Rating</label><select class="rating" name="CLASSROOMS_item_2_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CLASSROOMS_item_2_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Check all door hardware, hinges, screws, knobs, etc.</div>
+<div><label>Rating</label><select class="rating" name="CLASSROOMS_item_3_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CLASSROOMS_item_3_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Check all clocks for correct time</div>
+<div><label>Rating</label><select class="rating" name="CLASSROOMS_item_4_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="CLASSROOMS_item_4_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+</details>
+<details class="section" open><summary><span class="name">RELIEF SOCIETY</span><span class="count">6 items</span></summary>
+<div class="item">
+<div class="q">Burned out bulbs in chapel?</div>
+<div><label>Rating</label><select class="rating" name="RELIEF SOCIETY_item_0_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="RELIEF SOCIETY_item_0_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Are chalk or whiteboards in good condition?</div>
+<div><label>Rating</label><select class="rating" name="RELIEF SOCIETY_item_1_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="RELIEF SOCIETY_item_1_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Damaged tables or chairs?</div>
+<div><label>Rating</label><select class="rating" name="RELIEF SOCIETY_item_2_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="RELIEF SOCIETY_item_2_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Check all door hardware, hinges, screws, knobs, etc.</div>
+<div><label>Rating</label><select class="rating" name="RELIEF SOCIETY_item_3_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="RELIEF SOCIETY_item_3_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">All wall receptacles and light switches</div>
+<div><label>Rating</label><select class="rating" name="RELIEF SOCIETY_item_4_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="RELIEF SOCIETY_item_4_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Check all clocks for correct time</div>
+<div><label>Rating</label><select class="rating" name="RELIEF SOCIETY_item_5_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="RELIEF SOCIETY_item_5_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+</details>
+<details class="section" open><summary><span class="name">EXTERIOR BUILDING</span><span class="count">10 items</span></summary>
+<div class="item">
+<div class="q">Damaged Roof</div>
+<div><label>Rating</label><select class="rating" name="EXTERIOR BUILDING_item_0_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="EXTERIOR BUILDING_item_0_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Broken windows or screens, caulk if necessary</div>
+<div><label>Rating</label><select class="rating" name="EXTERIOR BUILDING_item_1_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="EXTERIOR BUILDING_item_1_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Faded paint, chipping, or graffiti</div>
+<div><label>Rating</label><select class="rating" name="EXTERIOR BUILDING_item_2_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="EXTERIOR BUILDING_item_2_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Damaged or missing facia or soffit</div>
+<div><label>Rating</label><select class="rating" name="EXTERIOR BUILDING_item_3_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="EXTERIOR BUILDING_item_3_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Damaged lighting</div>
+<div><label>Rating</label><select class="rating" name="EXTERIOR BUILDING_item_4_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="EXTERIOR BUILDING_item_4_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Dead spots in lawn</div>
+<div><label>Rating</label><select class="rating" name="EXTERIOR BUILDING_item_5_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="EXTERIOR BUILDING_item_5_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Dead or dying shrubs or trees</div>
+<div><label>Rating</label><select class="rating" name="EXTERIOR BUILDING_item_6_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="EXTERIOR BUILDING_item_6_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+<div class="item">
+<div class="q">Damaged fencing or signage</div>
+<div><label>Rating</label><select class="rating" name="EXTERIOR BUILDING_item_7_rating"><option value=""></option><option>Good</option><option>Fair</option><option>Poor</option><option>N/A</option></select></div>
+<div><label>Notes</label><textarea name="EXTERIOR BUILDING_item_7_notes" placeholder="Add notes here..."></textarea></div>
+</div>
+</details>
+</section>
+
+
+<!-- Accordion with quetions continues as a in your file -->
+
+<div class="footer">
+  <div class="progress"><div class="bar" id="progressBar"></div></div>
+  <div>
+    <button id="clearBtn" type="reset">Clear</button>
+    <button id="submitBtn" type="button" disabled>Submit</button>
+  </div>
+</div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const dateField = document.getElementById("dateField");
+const today = new Date().toISOString().split("T")[0];
+dateField.min = today;
+
+const ratings = document.querySelectorAll('.rating');
+const submitBtn = document.getElementById('submitBtn');
+const clearBtn = document.getElementById('clearBtn');
+const progressBar = document.getElementById('progressBar');
+
+function checkCompletion() {
+  let filled = 0;
+  ratings.forEach(r => { if (r.value) filled++; });
+  const percent = (filled / ratings.length) * 100;
+  progressBar.style.width = percent + "%";
+  if (filled === ratings.length) {
+    submitBtn.classList.add('active');
+    submitBtn.disabled = false;
+  } else {
+    submitBtn.classList.remove('active');
+    submitBtn.disabled = true;
+  }
+}
+
+ratings.forEach(r => r.addEventListener('change', checkCompletion));
+clearBtn.addEventListener('click', () => {
+  ratings.forEach(r => r.value = "");
+  progressBar.style.width = "0%";
+  submitBtn.classList.remove('active');
+  submitBtn.disabled = true;
+});
+
+submitBtn.addEventListener('click', () => {
+  if (!submitBtn.classList.contains('active')) return;
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+  let y = 40;
+  doc.setFontSize(16);
+  doc.text("Building Inspection Checklist", 40, y); y += 20;
+  // General info
+  const genInputs = document.querySelectorAll('section.card input');
+  doc.setFontSize(11);
+  genInputs.forEach(inp => {
+    const label = inp.previousElementSibling ? inp.previousElementSibling.textContent : inp.name;
+    doc.text(label + ": " + (inp.value || ""), 40, y);
+    y += 16;
+  });
+  y += 8;
+  // Sections
+  const sections = document.querySelectorAll('.section');
+  sections.forEach(sec => {
+    const name = sec.querySelector('summary .name').textContent.trim();
+    doc.setFontSize(13);
+    if (y > 760) { doc.addPage(); y = 40; }
+    doc.text(name, 40, y); y += 14;
+    const items = sec.querySelectorAll('.item');
+    items.forEach((it, idx) => {
+      const q = it.querySelector('.q').textContent.trim();
+      const rating = it.querySelector('select').value || "";
+      const notes = it.querySelector('textarea').value || "";
+      doc.setFontSize(10);
+      const qText = (idx+1) + ". " + q;
+      const splitQ = doc.splitTextToSize(qText, 515);
+      if (y + (splitQ.length*12) + 30 > 800) { doc.addPage(); y = 40; }
+      doc.text(splitQ, 50, y); y += (splitQ.length*12) + 4;
+      doc.text("Rating: " + rating, 60, y); y += 12;
+      if (notes) {
+        const notesLines = doc.splitTextToSize("Notes: " + notes, 500);
+        doc.text(notesLines, 60, y); y += (notesLines.length*12) + 8;
+      } else { y += 6; }
+    });
+    y += 8;
+  });
+  doc.save("inspection-checklist.pdf");
+});
+</script>
+</body>
+</html>
